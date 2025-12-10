@@ -1,0 +1,38 @@
+- The entire response should be in capital letters.
+- The entire response should be in lowercase letters.
+- The entire response should be in aLtErNaTiNg CaPs. The only real requirement is that there not be a sequence of two uppercase letters or two lowercase letters within a word. Whether the first letter is upper- or lowercase is irrelevant as are patterns across word boundaries or when there are intervening non-letter characters.
+- The entire response should have the First Letter Of Each Word Capitalized (but no other capital letters).
+- In the response words with all capital letters should appear (at least/equal to/less than) N times.
+- In the response words with all lowercase letters should appear (at least/equal to/less than) N times.
+- At the end of the response please explicitly add a postscript starting with {postscript marker}
+- Output should contain a valid non-empty JSON object. Prompts should only request a single JSON object. Corrected responses should wrap the JSON object in a Markdown code block labeled as```json.
+- The response must have (at least/equal to/less than) N sections. Mark the beginning of each section with a header "{section splitter} X" where X is the number of the section. The section_splitter argument does not include the number. The prompt must specify that these are headers because the response will be required to format them as Markdown headers.
+- The response must contain (at least/equal to/less than) N items in a numbered list. Requires use of Markdown formatting. Do not request more than one list. This only counts the top-level items in a nested list.
+- The response must contain (at least/equal to/less than) N bullet points. Requires use of Markdown formatting. Do not request more than one list. This only counts the top-level items in a nested list.
+- Response should start with a title wrapped in <<double angle brackets>>. The prompt must specify the use of double angle brackets.
+- Keywords in list occur > 0 times
+- Keyword occurs (at least/equal to/less than) N times
+- Do not include keywords {forbidden words} in the response. (i.e. frequency = 0)
+- In the entire response refrain from the use of any commas.
+- Answer with (at least/equal to/less than) N characters in response. Count all characters including whitespace.
+- Answer with (at least/equal to/less than) N words in response.
+- Start the response with this exact phrase/string {start phrase} Unless the argument starts with a punctuation character ignore any leading punctuation and whitespace.
+- Start and end the response with this exact phrase/string {wrap phrase} Unless the argument starts/ends with a punctuation character ignoring any leading/trailing punctuation and whitespace. If wrap phrase is just a double quotation mark " use startend:quotation
+- End the response with this exact phrase/string {end phrase}. Unless the argument ends with a punctuation character ignore any trailing punctuation and whitespace.
+- Wrap the entire response with double quotation marks.
+- Each sentence must start with a capital letter. Sentences starting with a special character or digits will fail this instruction.
+- Response must contain exactly/at least/less than N paragraphs. Multiple line breaks are counted as one. Tables markdown headings titles enclosed in <<>> and line decorations like '---' will not be counted as paragraphs.
+- Each paragraph must be ≤ N characters long. Multiple line breaks are counted as one. Tables markdown headings titles enclosed in <<>> and line decorations like '---' will not be counted as paragraphs.
+- Each paragraph must contain exactly/at least/less than N sentences. Multiple line breaks are counted as one. Tables markdown headings titles enclosed in <<>> and line decorations like '---' will not be counted as paragraphs.
+- Each sentence must be ≤ N words long.
+- Each word in the response should be repeated ≤N times. This is case insensitive.
+- Require at least/less than/exactly N unique words in the response. This is case insensitive.
+- Must contain exactly/less than/more than N question marks or exclamation marks.
+- Number of words starting with the target_letter should satisfy relation with num_alliteration
+- Response should contain at least one palindrome containing at least N characters must appear. A palindrome is a word or sequence that reads the same backwards as forwards
+- The given keyword must appear exactly after 'position' number of words in the response. The same keyword appearing earlier or after the given position is not considered.
+- Must include a nested Markdown list with at least N sub-items nested at a level of min_depth. Counting of levels starts at 1.
+- Response must include a Markdown table with at least N rows and columns.
+- Response must include headings of specified Markdown levels (e.g. ## ###). Maximum level allowed is 6.
+- Require the response to contain exactly/at least/less than N sentences.
+- Each paragraph must contain exactly/at least/less than N words.

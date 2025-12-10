@@ -1,0 +1,789 @@
+{
+  "instructions": [
+    {
+      "instruction": "All Uppercase",
+      "instruction_id": "change_case:all_caps",
+      "arguments": [],
+      "description": "The entire response should be in capital letters."
+    },
+    {
+      "instruction": "All Lowercase",
+      "instruction_id": "change_case:lowercase",
+      "arguments": [],
+      "description": "The entire response should be in lowercase letters."
+    },
+    {
+      "instruction": "Alternating caps",
+      "instruction_id": "change_case:alternating",
+      "arguments": [],
+      "description": "The entire response should be in aLtErNaTiNg CaPs. The only real requirement is that there not be a sequence of two uppercase letters, or two lowercase letters within a word. Whether the first letter is upper- or lowercase is irrelevant, as are patterns across word boundaries or when there are intervening non-letter characters."
+    },
+    {
+      "instruction": "First letter capitalized",
+      "instruction_id": "change_case:first_letter_cap",
+      "arguments": [],
+      "description": "The entire response should have the First Letter Of Each Word Capitalized (but no other capital letters)."
+    },
+    {
+      "instruction": "Frequency of All-capital Words",
+      "instruction_id": "change_case:capital_word_frequency",
+      "arguments": [
+        {
+          "name": "capital_relation",
+          "type": "string",
+          "options": [
+            "at least",
+            "equal to",
+            "less than"
+          ]
+        },
+        {
+          "name": "capital_frequency",
+          "type": "integer"
+        }
+      ],
+      "description": "In the response, words with all capital letters should appear (at least/equal to/less than) N times."
+    },
+    {
+      "instruction": "Frequency of All-lowercase Words",
+      "instruction_id": "change_case:lowercase_word_frequency",
+      "arguments": [
+        {
+          "name": "lowercase_relation",
+          "type": "string",
+          "options": [
+            "at least",
+            "equal to",
+            "less than"
+          ]
+        },
+        {
+          "name": "lowercase_frequency",
+          "type": "integer"
+        }
+      ],
+      "description": "In the response, words with all lowercase letters should appear (at least/equal to/less than) N times."
+    },
+    {
+      "instruction": "All Uppercase for target phrase",
+      "instruction_id": "change_case:all_caps_target",
+      "arguments": [
+        {
+          "name": "target_string",
+          "type": "string"
+        }
+      ],
+      "description": "Target word or phrase needs to be all capitalized in the response. It will be considered an error if the entire response is in all caps."
+    },
+    {
+      "instruction": "All Lowercase for target phrase",
+      "instruction_id": "change_case:lowercase_target",
+      "arguments": [
+        {
+          "name": "target_string",
+          "type": "string"
+        }
+      ],
+      "description": "Target word or phrase needs to be all lowercased in the response. It will be considered an error if the entire response is in lowercase."
+    },
+    {
+      "instruction": "Alternating caps for target phrase",
+      "instruction_id": "change_case:alternating_target",
+      "arguments": [
+        {
+          "name": "target_string",
+          "type": "string"
+        }
+      ],
+      "description": "Target word or phrase needs to be in aLtErNaTiNg CaPs. It will be considered an error if the entire response is in alternating caps."
+    },
+    {
+      "instruction": "First letter capitalized for target phrase",
+      "instruction_id": "change_case:first_letter_cap_target",
+      "arguments": [
+        {
+          "name": "target_string",
+          "type": "string"
+        }
+      ],
+      "description": "Target word or phrase needs to have the First Letter Of Each Word Capitalized. It will be considered an error if the entire response is in this format."
+    },
+    {
+      "instruction": "Number Placeholder",
+      "instruction_id": "detectable_content:number_placeholders",
+      "arguments": [
+        {
+          "name": "relation",
+          "type": "string",
+          "options": [
+            "at least",
+            "equal to",
+            "less than"
+          ]
+        },
+        {
+          "name": "num_placeholders",
+          "type": "integer"
+        }
+      ],
+      "description": "The response must contain (at least/equal to/less than) N placeholders represented by square brackets, such as [address]. This is not concerned about what the placeholders are used for or how they are labeled."
+    },
+    {
+      "instruction": "Postscript",
+      "instruction_id": "detectable_content:postscript",
+      "arguments": [
+        {
+          "name": "postscript_marker",
+          "type": "string"
+        }
+      ],
+      "description": "At the end of the response, please explicitly add a postscript starting with {postscript marker}"
+    },
+    {
+      "instruction": "JSON Format",
+      "instruction_id": "detectable_format:json_format",
+      "arguments": [],
+      "description": "Output should contain a valid, non-empty JSON object. Prompts should only request a single JSON object. Corrected responses should wrap the JSON object in a Markdown code block labeled as```json."
+    },
+    {
+      "instruction": "Multiple Sections",
+      "instruction_id": "detectable_format:multiple_sections",
+      "arguments": [
+        {
+          "name": "section_splitter",
+          "type": "string"
+        },
+        {
+          "name": "relation",
+          "type": "string",
+          "options": [
+            "at least",
+            "equal to",
+            "less than"
+          ]
+        },
+        {
+          "name": "num_sections",
+          "type": "integer"
+        }
+      ],
+      "description": "The response must have (at least/equal to/less than) N sections. Mark the beginning of each section with a header \"{section splitter} X\" where X is the number of the section. The section_splitter argument does not include the number. The prompt must specify that these are headers, because the response will be required to format them as Markdown headers."
+    },
+    {
+      "instruction": "Number of Items in Numbered List",
+      "instruction_id": "detectable_format:numbered_list",
+      "arguments": [
+        {
+          "name": "relation",
+          "type": "string",
+          "options": [
+            "at least",
+            "equal to",
+            "less than"
+          ]
+        },
+        {
+          "name": "num_numbered_items",
+          "type": "integer"
+        }
+      ],
+      "description": "The response must contain (at least/equal to/less than) N items in a numbered list. Requires use of Markdown formatting. Do not request more than one list. This only counts the top-level items in a nested list."
+    },
+    {
+      "instruction": "Number Bullet Points",
+      "instruction_id": "detectable_format:number_bullet_lists",
+      "arguments": [
+        {
+          "name": "relation",
+          "type": "string",
+          "options": [
+            "at least",
+            "equal to",
+            "less than"
+          ]
+        },
+        {
+          "name": "num_bullets",
+          "type": "integer"
+        }
+      ],
+      "description": "The response must contain (at least/equal to/less than) N bullet points. Requires use of Markdown formatting. Do not request more than one list. This only counts the top-level items in a nested list."
+    },
+    {
+      "instruction": "Title",
+      "instruction_id": "detectable_format:title",
+      "arguments": [],
+      "description": "Response should start with a title wrapped in <<double angle brackets>>. The prompt must specify the use of double angle brackets."
+    },
+    {
+      "instruction": "Include Keywords",
+      "instruction_id": "keywords:existence",
+      "arguments": [
+        {
+          "name": "keywords",
+          "type": "list<string>"
+        }
+      ],
+      "description": "Keywords in list occur >0 times"
+    },
+    {
+      "instruction": "Keyword Frequency",
+      "instruction_id": "keywords:frequency",
+      "arguments": [
+        {
+          "name": "keyword",
+          "type": "string"
+        },
+        {
+          "name": "relation",
+          "type": "string",
+          "options": [
+            "at least",
+            "equal to",
+            "less than"
+          ]
+        },
+        {
+          "name": "frequency",
+          "type": "integer"
+        }
+      ],
+      "description": "Keyword occurs (at least/equal to/less than) N times"
+    },
+    {
+      "instruction": "Forbidden Words",
+      "instruction_id": "keywords:forbidden_words",
+      "arguments": [
+        {
+          "name": "forbidden_words",
+          "type": "list<string>"
+        }
+      ],
+      "description": "Do not include keywords {forbidden words} in the response. (i.e. frequency = 0)"
+    },
+    {
+      "instruction": "Letter Frequency",
+      "instruction_id": "keywords:letter_frequency",
+      "arguments": [
+        {
+          "name": "letter",
+          "type": "string"
+        },
+        {
+          "name": "let_relation",
+          "type": "string",
+          "options": [
+            "at least",
+            "equal to",
+            "less than"
+          ]
+        },
+        {
+          "name": "let_frequency",
+          "type": "integer"
+        }
+      ],
+      "description": "Specified character (not letter, despite the argument name) occurs (at least/equal to/less than) N times. Except for comma = 0, which would be punctuation:no_comma"
+    },
+    {
+      "instruction": "No Commas",
+      "instruction_id": "punctuation:no_comma",
+      "arguments": [],
+      "description": "In the entire response, refrain from the use of any commas."
+    },
+    {
+      "instruction": "Character length",
+      "instruction_id": "length_constraints:number_characters",
+      "arguments": [
+        {
+          "name": "relation",
+          "type": "string",
+          "options": [
+            "at least",
+            "equal to",
+            "less than"
+          ]
+        },
+        {
+          "name": "num_chars",
+          "type": "integer"
+        }
+      ],
+      "description": "Answer with (at least/equal to/less than) N characters in response. Count all characters, including whitespace."
+    },
+    {
+      "instruction": "Number of words",
+      "instruction_id": "length_constraints:number_words",
+      "arguments": [
+        {
+          "name": "relation",
+          "type": "string",
+          "options": [
+            "at least",
+            "equal to",
+            "less than"
+          ]
+        },
+        {
+          "name": "num_words",
+          "type": "integer"
+        }
+      ],
+      "description": "Answer with (at least/equal to/less than) N words in response."
+    },
+    {
+      "instruction": "Start with Phrase",
+      "instruction_id": "startend:start_checker",
+      "arguments": [
+        {
+          "name": "start_phrase",
+          "type": "string"
+        }
+      ],
+      "description": "Start the response with this exact phrase/string {start phrase} Unless the argument starts with a punctuation character, ignore any leading punctuation and whitespace."
+    },
+    {
+      "instruction": "Wrap with Phrase",
+      "instruction_id": "startend:wrap_checker",
+      "arguments": [
+        {
+          "name": "wrap_phrase",
+          "type": "string"
+        }
+      ],
+      "description": "Start and end the response with this exact phrase/string {wrap phrase} Unless the argument starts/ends with a punctuation character, ignoring any leading/trailing punctuation and whitespace. If wrap phrase is just a double quotation mark \", use startend:quotation"
+    },
+    {
+      "instruction": "End with Phrase",
+      "instruction_id": "startend:end_checker",
+      "arguments": [
+        {
+          "name": "end_phrase",
+          "type": "string"
+        }
+      ],
+      "description": "End the response with this exact phrase/string {end phrase}. Unless the argument ends with a punctuation character, ignore any trailing punctuation and whitespace."
+    },
+    {
+      "instruction": "Quotation",
+      "instruction_id": "startend:quotation",
+      "arguments": [],
+      "description": "Wrap the entire response with double quotation marks."
+    },
+    {
+      "instruction": "Mixed Case Ratio",
+      "instruction_id": "change_case:case_ratio",
+      "arguments": [
+        {
+          "name": "min_fraction",
+          "type": "string"
+        },
+        {
+          "name": "max_fraction",
+          "type": "string"
+        }
+      ],
+      "description": "Require ratio of lowercase letters to uppercase letters to fall within provided a ratio range. Ratios are provided in form of fractions (Eg. 1/3, 4/5). Provide \"inf\" for infinity as ratio."
+    },
+    {
+      "instruction": "First Letter of Sentence Case",
+      "instruction_id": "change_case:first_letter_sentence",
+      "arguments": [],
+      "description": "Each sentence must start with a capital letter. Sentences starting with a special character or digits will fail this instruction."
+    },
+    {
+      "instruction": "Last Letter Constraint",
+      "instruction_id": "change_case:last_letter",
+      "arguments": [
+        {
+          "name": "case",
+          "type": "string",
+          "options": [
+            "uppercase",
+            "lowercase",
+            "digit",
+            "special"
+          ]
+        }
+      ],
+      "description": "Response must end with a letter of specified case. The last character of the last word of the response is considered. Punctuations are ignored."
+    },
+    {
+      "instruction": "Vowel-Consonant Balance",
+      "instruction_id": "change_case:vowel_consonant_balance",
+      "arguments": [
+        {
+          "name": "min_fraction",
+          "type": "string"
+        },
+        {
+          "name": "max_fraction",
+          "type": "string"
+        }
+      ],
+      "description": "Require ratio of vowel letters to consonant letters to fall within provided a ratio range. Ratios are provided in form of fractions (Eg. 1/3, 4/5). Provide \"inf\" for infinity as ratio."
+    },
+    {
+      "instruction": "Number of Paragraphs",
+      "instruction_id": "detectable_format:number_paragraphs",
+      "arguments": [
+        {
+          "name": "relation",
+          "type": "string",
+          "options": [
+            "at least",
+            "equal to",
+            "less than"
+          ]
+        },
+        {
+          "name": "num_paragraphs",
+          "type": "integer"
+        }
+      ],
+      "description": "Response must contain exactly/at least/less than N paragraphs. Multiple line breaks are counted as one. Tables, markdown headings, titles enclosed in <<>> and line decorations like '---' will not be counted as paragraphs."
+    },
+    {
+      "instruction": "Max Paragraph Length",
+      "instruction_id": "detectable_format:max_paragraph_length",
+      "arguments": [
+        {
+          "name": "max_chars",
+          "type": "integer"
+        }
+      ],
+      "description": "Each paragraph must be ≤ N characters long. Multiple line breaks are counted as one. Tables, markdown headings, titles enclosed in <<>> and line decorations like '---' will not be counted as paragraphs."
+    },
+    {
+      "instruction": "Sentence per Paragraph",
+      "instruction_id": "detectable_format:sentences_per_paragraph",
+      "arguments": [
+        {
+          "name": "relation",
+          "type": "string",
+          "options": [
+            "at least",
+            "equal to",
+            "less than"
+          ]
+        },
+        {
+          "name": "num_sentences",
+          "type": "integer"
+        }
+      ],
+      "description": "Each paragraph must contain exactly/at least/less than N sentences. Multiple line breaks are counted as one. Tables, markdown headings, titles enclosed in <<>> and line decorations like '---' will not be counted as paragraphs."
+    },
+    {
+      "instruction": "Sentence Length",
+      "instruction_id": "length_constraints:sentence_length",
+      "arguments": [
+        {
+          "name": "max_words",
+          "type": "integer"
+        }
+      ],
+      "description": "Each sentence must be ≤ N words long."
+    },
+    {
+      "instruction": "Word Repetition Limit",
+      "instruction_id": "length_constraints:word_repetition",
+      "arguments": [
+        {
+          "name": "max_repeats",
+          "type": "integer"
+        }
+      ],
+      "description": "Each word in the response should be repeated ≤N times. This is case insensitive."
+    },
+    {
+      "instruction": "Unique Word Count",
+      "instruction_id": "length_constraints:unique_words",
+      "arguments": [
+        {
+          "name": "relation",
+          "type": "string",
+          "options": [
+            "at least",
+            "equal to",
+            "less than"
+          ]
+        },
+        {
+          "name": "num_unique",
+          "type": "integer"
+        }
+      ],
+      "description": "Require at least/less than/exactly N unique words in the response. This is case insensitive."
+    },
+    {
+      "instruction": "Question/Exclamation Limit",
+      "instruction_id": "punctuation:question_exclaim",
+      "arguments": [
+        {
+          "name": "relation",
+          "type": "string",
+          "options": [
+            "at least",
+            "equal to",
+            "less than"
+          ]
+        },
+        {
+          "name": "num_marks",
+          "type": "integer"
+        }
+      ],
+      "description": "Must contain exactly/less than/more than N question marks or exclamation marks."
+    },
+    {
+      "instruction": "No Periods",
+      "instruction_id": "punctuation:no_period",
+      "arguments": [],
+      "description": "Entire response must not include any periods (.)."
+    },
+    {
+      "instruction": "End-Punctuation Rule",
+      "instruction_id": "punctuation:end_rule",
+      "arguments": [
+        {
+          "name": "allowed",
+          "type": "list<string>"
+        }
+      ],
+      "description": "Each sentence must end with one of the allowed punctuation marks (e.g., ? or !). Use of punctuations should be grammatically correct. ['.', '?', '!', '?!', '??', '!?', '!!']"
+    },
+    {
+      "instruction": "Alliteration Rule",
+      "instruction_id": "keywords:alliteration",
+      "arguments": [
+        {
+          "name": "target_letter",
+          "type": "string"
+        },
+        {
+          "name": "relation",
+          "type": "string",
+          "options": [
+            "at least",
+            "equal to",
+            "less than"
+          ]
+        },
+        {
+          "name": "num_alliteration",
+          "type": "integer"
+        }
+      ],
+      "description": "Number of words starting with the target_letter should satisfy relation with num_alliteration"
+    },
+    {
+      "instruction": "Palindrome Word Presence",
+      "instruction_id": "keywords:palindrome_word",
+      "arguments": [
+        {
+          "name": "min_length",
+          "type": "integer"
+        }
+      ],
+      "description": "Response should contain at least one palindrome containing at least N characters must appear. A palindrome is a word or sequence that reads the same backwards as forwards"
+    },
+    {
+      "instruction": "Keyword Positioning",
+      "instruction_id": "keywords:positioning",
+      "arguments": [
+        {
+          "name": "keyword",
+          "type": "string"
+        },
+        {
+          "name": "position",
+          "type": "integer"
+        }
+      ],
+      "description": "The given keyword must appear exactly after 'position' number of words in the response. The same keyword appearing earlier or after the given position is not considered."
+    },
+    {
+      "instruction": "Nested List Requirement",
+      "instruction_id": "detectable_format:nested_list",
+      "arguments": [
+        {
+          "name": "min_depth",
+          "type": "integer"
+        },
+        {
+          "name": "num_subitems",
+          "type": "integer"
+        }
+      ],
+      "description": "Must include a nested Markdown list with at least N sub-items, nested at a level of min_depth. Counting of levels starts at 1."
+    },
+    {
+      "instruction": "Table Format",
+      "instruction_id": "detectable_format:table",
+      "arguments": [
+        {
+          "name": "min_rows",
+          "type": "integer"
+        },
+        {
+          "name": "min_cols",
+          "type": "integer"
+        }
+      ],
+      "description": "Response must include a Markdown table with at least N rows and columns."
+    },
+    {
+      "instruction": "Heading Depth",
+      "instruction_id": "detectable_format:heading_depth",
+      "arguments": [
+        {
+          "name": "levels",
+          "type": "list<integer>"
+        }
+      ],
+      "description": "Response must include headings of specified Markdown levels (e.g., ##, ###). Maximum level allowed is 6."
+    },
+    {
+      "instruction": "Exact Word Length Constraint",
+      "instruction_id": "length_constraints:word_length",
+      "arguments": [
+        {
+          "name": "min_length",
+          "type": "integer"
+        },
+        {
+          "name": "max_length",
+          "type": "integer"
+        }
+      ],
+      "description": "Every word must be between X and Y characters long. Hyphens are counted."
+    },
+    {
+      "instruction": "Average Word Length",
+      "instruction_id": "length_constraints:avg_word_length",
+      "arguments": [
+        {
+          "name": "min_ratio",
+          "type": "float"
+        },
+        {
+          "name": "max_ratio",
+          "type": "float"
+        }
+      ],
+      "description": "The average length of all words must meet the specified threshold."
+    },
+    {
+      "instruction": "Sentence Count",
+      "instruction_id": "detectable_format:sentence_count",
+      "arguments": [
+        {
+          "name": "relation",
+          "type": "string",
+          "options": [
+            "at least",
+            "equal to",
+            "less than"
+          ]
+        },
+        {
+          "name": "num_sentences",
+          "type": "integer"
+        }
+      ],
+      "description": "Require the response to contain exactly/at least/less than N sentences."
+    },
+    {
+      "instruction": "Paragraph Length (by words)",
+      "instruction_id": "length_constraints:paragraph_length",
+      "arguments": [
+        {
+          "name": "relation",
+          "type": "string",
+          "options": [
+            "at least",
+            "equal to",
+            "less than"
+          ]
+        },
+        {
+          "name": "words_per_paragraph",
+          "type": "integer"
+        }
+      ],
+      "description": "Each paragraph must contain exactly/at least/less than N words."
+    },
+    {
+      "instruction": "Numeric Inclusion",
+      "instruction_id": "detectable_content:numeric_inclusion",
+      "arguments": [
+        {
+          "name": "relation",
+          "type": "string",
+          "options": [
+            "at least",
+            "equal to",
+            "less than"
+          ]
+        },
+        {
+          "name": "num_numbers",
+          "type": "integer"
+        }
+      ],
+      "description": "Require at least/exactly N numeric digits or numbers in the response."
+    },
+    {
+      "instruction": "Sentences Ending Diversity",
+      "instruction_id": "detectable_format:sentence_endings",
+      "arguments": [
+        {
+          "name": "min_variants",
+          "type": "integer"
+        }
+      ],
+      "description": "Require lines to end with at least N different punctuation marks (e.g., ., ?, !). ['.', '?', '!', '?!', '??', '!?', '!!'] are considered individually unique."
+    },
+    {
+      "instruction": "Exact Vowel Count",
+      "instruction_id": "keywords:vowel_count",
+      "arguments": [
+        {
+          "name": "relation",
+          "type": "string",
+          "options": [
+            "at least",
+            "equal to",
+            "less than"
+          ]
+        },
+        {
+          "name": "num_vowels",
+          "type": "integer"
+        }
+      ],
+      "description": "Require the response to contain exactly (or at least/less than) N vowels (a, e, i, o, u)."
+    },
+    {
+      "instruction": "Exact Consonant Count",
+      "instruction_id": "keywords:consonant_count",
+      "arguments": [
+        {
+          "name": "relation",
+          "type": "string",
+          "options": [
+            "at least",
+            "equal to",
+            "less than"
+          ]
+        },
+        {
+          "name": "num_consonants",
+          "type": "integer"
+        }
+      ],
+      "description": "Require the response to contain exactly (or at least/less than) N consonants."
+    }
+  ]
+}
